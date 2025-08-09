@@ -21,7 +21,7 @@ macro_rules! read_sysreg32 {
                     value = out(reg) value,
                 );
             }
-            value as u32
+            value.to_le() as u32
         }
     };
 }
@@ -43,7 +43,7 @@ macro_rules! write_sysreg32 {
                 core::arch::asm!(
                     concat!("msr ", stringify!($sysreg), ", {value}"),
                     options(nostack),
-                    value = in(reg) value as u64,
+                    value = in(reg) value.to_le() as u64,
                 );
             }
         }
@@ -67,7 +67,7 @@ macro_rules! write_sysreg64 {
                 core::arch::asm!(
                     concat!("msr ", stringify!($sysreg), ", {value}"),
                     options(nostack),
-                    value = in(reg) value,
+                    value = in(reg) value.to_le(),
                 );
             }
         }

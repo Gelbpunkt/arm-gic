@@ -28,7 +28,7 @@ macro_rules! read_sysreg32 {
                     value = out(reg) value,
                 );
             }
-            value
+            value.to_le()
         }
     };
 }
@@ -57,7 +57,7 @@ macro_rules! write_sysreg32 {
                         stringify!($opc2)
                     ),
                     options(nostack),
-                    value = in(reg) value,
+                    value = in(reg) value.to_le(),
                 );
             }
         }
@@ -75,6 +75,7 @@ macro_rules! write_sysreg64 {
         #[doc = stringify!($sysreg)]
         #[doc = " system register"]
         pub fn $function_name(value: u64) {
+            let value = value.to_le();
             let value_lo = value as u32;
             let value_hi = (value >> 32) as u32;
             // SAFETY: The caller of the macro guarantees that this system register is safe to
